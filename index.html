@@ -1479,12 +1479,21 @@
       } catch {}
 
       function getSessionUserId() {
-        try { return sessionStorage.getItem(SESSION_USER_KEY) || null; } catch { return null; }
+        try {
+          return localStorage.getItem(SESSION_USER_KEY) || sessionStorage.getItem(SESSION_USER_KEY) || null;
+        } catch {
+          return null;
+        }
       }
       function setSessionUserId(id) {
         try {
-          if (id) sessionStorage.setItem(SESSION_USER_KEY, id);
-          else sessionStorage.removeItem(SESSION_USER_KEY);
+          if (id) {
+            localStorage.setItem(SESSION_USER_KEY, id);
+            sessionStorage.setItem(SESSION_USER_KEY, id);
+          } else {
+            localStorage.removeItem(SESSION_USER_KEY);
+            sessionStorage.removeItem(SESSION_USER_KEY);
+          }
         } catch {}
       }
       const MAX_FRIENDS = 15;
@@ -5587,6 +5596,14 @@
         renderOverview();
       } else {
         renderFrontPageReel();
+        try {
+          const loginParam = new URLSearchParams(window.location.search).get("login");
+          if (loginParam) {
+            setFrontAuthTab("login");
+            document.getElementById("front-login-username").value = loginParam.trim();
+            setTimeout(() => document.getElementById("front-login-password").focus(), 100);
+          }
+        } catch {}
       }
       updateCountdown();
       buildInviteMessage();
