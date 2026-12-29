@@ -259,6 +259,14 @@
   }
 
   let realtimeStarted = false;
+  let newMessageListeners = [];
+  function emitNewMessage(table, row) {
+    if (!row) return;
+    newMessageListeners.forEach(fn => {
+      try { fn(table, row); } catch {}
+    });
+  }
+
   function startRealtime(callback) {
     onRemoteState = callback;
     if (realtimeStarted) return;
@@ -270,7 +278,10 @@
     ];
     const channel = client.channel("akoko-hangout-live");
     tables.forEach(table => {
-      channel.on("postgres_changes", { event: "*", schema: "public", table }, () => {
+      channel.on("postgres_changes", { event: "*", schema: "public", table }, payload => {
+        if (payload && payload.eventType === "INSERT" && (table === "chat_messages" || table === "dm_messages")) {
+          emitNewMessage(table, payload.new);
+        }
         schedulePull();
       });
     });
@@ -289,6 +300,7 @@
     isReady: () => ready,
     getStatus: () => status,
     onStatusChange: fn => { statusListeners.push(fn); fn(status, ""); },
+    onNewMessage: fn => { if (typeof fn === "function") newMessageListeners.push(fn); },
     init: async callback => {
       startRealtime(callback);
       return await fetchCloudSnapshot();

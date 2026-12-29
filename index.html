@@ -342,7 +342,7 @@
           <button type="button" role="tab" data-tab="overview" aria-selected="true" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Overview</button>
           <button type="button" role="tab" data-tab="gallery" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Pictures</button>
           <button type="button" role="tab" data-tab="visualizer" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Visualizer</button>
-          <button type="button" role="tab" data-tab="chat" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Chat Rooms</button>
+          <button type="button" role="tab" data-tab="chat" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap inline-flex items-center gap-1.5">Chat Rooms<span data-chat-unread-badge class="hidden px-1.5 py-0.5 rounded-full text-[11px] leading-none font-mono font-bold bg-[var(--error)] text-white">0</span></button>
           <button type="button" role="tab" data-tab="people" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Friends</button>
           <button type="button" role="tab" data-tab="marketing" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Marketing</button>
           <button type="button" role="tab" data-tab="tools" aria-selected="false" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">Tools</button>
@@ -351,6 +351,13 @@
         <!-- Action CTA & Active Profile -->
         <div class="flex items-center gap-2 shrink-0">
           <span id="cloud-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Syncing…</span>
+          <button id="header-notify-btn" type="button" title="Message notifications & sound" aria-label="Message notifications" class="relative w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="header-notify-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--error)] text-white text-[11px] font-bold font-mono flex items-center justify-center leading-none">0</span>
+          </button>
           <button id="theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
           <button id="header-install-app-btn" type="button" title="Download Akoko Hangout to your phone" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition whitespace-nowrap"><span>⬇</span><span>App</span></button>
           <button id="header-account-btn" type="button" title="Login, Sign Up, or Manage Identity" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition whitespace-nowrap max-w-[165px] sm:max-w-[215px]">
@@ -373,7 +380,7 @@
         <button type="button" role="tab" data-tab="overview" aria-selected="true" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Overview</button>
         <button type="button" role="tab" data-tab="gallery" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Pictures</button>
         <button type="button" role="tab" data-tab="visualizer" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Visualizer</button>
-        <button type="button" role="tab" data-tab="chat" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Chat Rooms</button>
+        <button type="button" role="tab" data-tab="chat" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap inline-flex items-center gap-1.5">Chat Rooms<span data-chat-unread-badge class="hidden px-1.5 py-0.5 rounded-full text-[11px] leading-none font-mono font-bold bg-[var(--error)] text-white">0</span></button>
         <button type="button" role="tab" data-tab="people" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Friends</button>
         <button type="button" role="tab" data-tab="marketing" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Marketing</button>
         <button type="button" role="tab" data-tab="tools" aria-selected="false" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">Tools</button>
@@ -887,8 +894,8 @@
       <!-- Chat Mode Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex items-center gap-1 bg-[var(--card)] p-1 rounded-xl border border-[var(--border)]">
-          <button id="chat-mode-public-btn" type="button" aria-pressed="true" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] transition whitespace-nowrap">Public Rooms</button>
-          <button id="chat-mode-dm-btn" type="button" aria-pressed="false" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] transition whitespace-nowrap">Private 1-on-1 Chats</button>
+          <button id="chat-mode-public-btn" type="button" aria-pressed="true" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] transition whitespace-nowrap inline-flex items-center gap-1.5">Public Rooms<span id="chat-mode-public-badge" class="hidden px-1.5 py-0.5 rounded-full text-[11px] leading-none font-mono font-bold bg-[var(--error)] text-white">0</span></button>
+          <button id="chat-mode-dm-btn" type="button" aria-pressed="false" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-[var(--muted-foreground)] transition whitespace-nowrap inline-flex items-center gap-1.5">Private 1-on-1 Chats<span id="chat-mode-dm-badge" class="hidden px-1.5 py-0.5 rounded-full text-[11px] leading-none font-mono font-bold bg-[var(--error)] text-white">0</span></button>
         </div>
         <span class="text-xs text-[var(--muted-foreground)]">Anonymous until you choose to reveal your identity · DM videos max 3:00</span>
       </div>
@@ -1566,6 +1573,47 @@
       </div>
     </div>
   </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: MESSAGE NOTIFICATIONS & ALERTS      -->
+  <!-- ========================================== -->
+  <div id="notify-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="notify-modal-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full max-w-md max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--border)]">
+        <div>
+          <h2 id="notify-modal-title" class="text-base font-bold">Message Notifications</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Instant alerts for public rooms &amp; private 1-on-1 DMs</p>
+        </div>
+        <button id="notify-close-btn" type="button" aria-label="Close notifications" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-center hover:border-[var(--primary)]">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 text-xs border-b border-[var(--border)] bg-[var(--content)]/60">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-[var(--foreground)]">Phone / Browser Alerts</div>
+            <div id="notify-perm-label" class="text-[var(--muted-foreground)]">Tap to allow instant alerts</div>
+          </div>
+          <button id="notify-enable-btn" type="button" class="px-3 py-1.5 rounded-xl font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0">Enable Alerts</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div>
+            <div class="font-bold text-[var(--foreground)]">Message Sound Chime</div>
+            <div class="text-[var(--muted-foreground)]">Play a soft chime when a message arrives</div>
+          </div>
+          <button id="notify-sound-btn" type="button" class="px-3 py-1.5 rounded-xl font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">Sound: On</button>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="notify-test-btn" type="button" class="flex-1 py-2 rounded-xl font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition">Test Alert &amp; Sound</button>
+          <button id="notify-clear-btn" type="button" class="px-3 py-2 rounded-xl font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Mark All Read</button>
+        </div>
+      </div>
+
+      <div id="notify-history-list" class="flex-1 overflow-y-auto p-4 space-y-2 text-xs min-h-[120px]"></div>
+    </div>
+  </div>
+
+  <!-- Floating Clickable Incoming Message Banner -->
+  <div id="msg-alert-region" aria-live="assertive" class="fixed top-4 left-3 right-3 sm:left-auto sm:right-4 sm:w-80 z-[65] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Toast Container -->
   <div id="toast-region" aria-live="polite" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 pointer-events-none items-center sm:items-end"></div>
@@ -2630,6 +2678,7 @@
           renderGallery();
         } else if (tabName === "chat") {
           renderChat();
+          markVisibleChatRead();
         } else if (tabName === "people") {
           renderPeople();
         } else if (tabName === "tools") {
@@ -3192,6 +3241,7 @@
           if (!accountModal.classList.contains("hidden")) closeAccountModal();
           if (!revealModal.classList.contains("hidden")) closeRevealModal();
           if (!installModal.classList.contains("hidden")) closeInstallModal();
+          if (!notifyModal.classList.contains("hidden")) closeNotifyModal();
           if (!swapModal.classList.contains("hidden")) closeSwapModal();
         }
         if (!lightboxModal.classList.contains("hidden")) {
@@ -4889,8 +4939,8 @@
         document.getElementById("chat-mode-dm-btn").setAttribute("aria-pressed", isPub ? "false" : "true");
         document.getElementById("chat-public-view").classList.toggle("hidden", !isPub);
         document.getElementById("chat-dm-view").classList.toggle("hidden", isPub);
-        if (isPub) renderPublicRooms();
-        else renderDirectMessages();
+        if (isPub) { clearRoomUnread(activeRoomId); renderPublicRooms(); }
+        else { clearDmUnread(activeDmId); renderDirectMessages(); }
       }
 
       document.getElementById("chat-mode-public-btn").addEventListener("click", () => setChatMode("public"));
@@ -4991,13 +5041,16 @@
                 <div class="text-xs font-bold truncate"># ${escapeHtml(r.name)}</div>
                 <div class="text-xs text-[var(--muted-foreground)] truncate">${lastMsg ? (lastMsg.img && !lastMsg.text ? "📷 Picture" : escapeHtml(lastMsg.text)) : "No messages yet"}</div>
               </div>
-              <span class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${r.messages.length}</span>
+              ${(unreadByRoom[r.id] || 0) > 0
+                ? `<span class="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[var(--error)] text-white shrink-0">${unreadByRoom[r.id]}</span>`
+                : `<span class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${r.messages.length}</span>`}
             </button>`;
         }).join("");
 
         roomsWrap.querySelectorAll("[data-select-room]").forEach(btn => {
           btn.addEventListener("click", () => {
             activeRoomId = btn.dataset.selectRoom;
+            clearRoomUnread(activeRoomId);
             renderPublicRooms();
           });
         });
@@ -5337,7 +5390,9 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5">
                     <span class="text-xs font-bold truncate">${escapeHtml(disp.name)}</span>
-                    <span class="text-xs text-[var(--muted-foreground)] shrink-0">${disp.revealed ? "ID" : "Anon"}</span>
+                    ${(unreadByDm[dm.id] || 0) > 0
+                      ? `<span class="px-1.5 py-0.5 rounded-full text-[11px] leading-none font-mono font-bold bg-[var(--error)] text-white shrink-0">${unreadByDm[dm.id]}</span>`
+                      : `<span class="text-xs text-[var(--muted-foreground)] shrink-0">${disp.revealed ? "ID" : "Anon"}</span>`}
                   </div>
                   <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(preview)}</div>
                 </div>
@@ -5347,6 +5402,7 @@
           listWrap.querySelectorAll("[data-select-dm]").forEach(btn => {
             btn.addEventListener("click", () => {
               activeDmId = btn.dataset.selectDm;
+              clearDmUnread(activeDmId);
               showDmMediaError("");
               renderDirectMessages();
             });
@@ -5685,6 +5741,7 @@
         if (sessId && state.members.some(m => m.id === sessId)) {
           state.activeUserId = sessId;
         }
+        checkSnapshotForNewMessages(snap);
         preloadAllImages();
         syncAuthGate();
         if (state.activeUserId) refreshAllViews();
@@ -5774,11 +5831,436 @@
         });
       }
 
+
+      // ==========================================
+      // INSTANT MESSAGE NOTIFICATIONS, CHIME & BADGES
+      // ==========================================
+      const SOUND_PREF_KEY = "akoko_notify_sound_v1";
+      const notifyModal = document.getElementById("notify-modal");
+      const seenMsgIds = new Set();
+      let seenInitialized = false;
+      let unreadByRoom = {};
+      let unreadByDm = {};
+      let notifyHistory = [];
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      try {
+        soundEnabled = localStorage.getItem(SOUND_PREF_KEY) !== "off";
+      } catch {}
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch {}
+      }
+      window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+
+      function playMessageChime() {
+        if (!soundEnabled) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.09 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.24);
+          });
+        } catch {}
+      }
+
+      function getUnreadTotals() {
+        const pub = Object.values(unreadByRoom).reduce((a, b) => a + b, 0);
+        const dm = Object.values(unreadByDm).reduce((a, b) => a + b, 0);
+        return { pub, dm, total: pub + dm };
+      }
+
+      function updateUnreadUI() {
+        const { pub, dm, total } = getUnreadTotals();
+        document.querySelectorAll("[data-chat-unread-badge]").forEach(el => {
+          el.textContent = total > 99 ? "99+" : String(total);
+          el.classList.toggle("hidden", total === 0);
+        });
+        const hdrBadge = document.getElementById("header-notify-badge");
+        if (hdrBadge) {
+          hdrBadge.textContent = total > 99 ? "99+" : String(total);
+          hdrBadge.classList.toggle("hidden", total === 0);
+        }
+        const pubBadge = document.getElementById("chat-mode-public-badge");
+        if (pubBadge) {
+          pubBadge.textContent = String(pub);
+          pubBadge.classList.toggle("hidden", pub === 0);
+        }
+        const dmBadge = document.getElementById("chat-mode-dm-badge");
+        if (dmBadge) {
+          dmBadge.textContent = String(dm);
+          dmBadge.classList.toggle("hidden", dm === 0);
+        }
+        document.title = total > 0 ? `(${total}) Akoko Hangout` : "Akoko Hangout — Share Pictures, Visualize & Promote";
+        try {
+          if (typeof navigator.setAppBadge === "function") {
+            if (total > 0) navigator.setAppBadge(total).catch(() => {});
+            else if (typeof navigator.clearAppBadge === "function") navigator.clearAppBadge().catch(() => {});
+          }
+        } catch {}
+      }
+
+      function clearRoomUnread(roomId) {
+        if (roomId && unreadByRoom[roomId]) {
+          delete unreadByRoom[roomId];
+          updateUnreadUI();
+        }
+      }
+
+      function clearDmUnread(dmId) {
+        if (dmId && unreadByDm[dmId]) {
+          delete unreadByDm[dmId];
+          updateUnreadUI();
+        }
+      }
+
+      function markVisibleChatRead() {
+        if (activeTab !== "chat") return;
+        if (chatMode === "public" && activeRoomId) clearRoomUnread(activeRoomId);
+        if (chatMode === "dm" && activeDmId) clearDmUnread(activeDmId);
+      }
+
+      function openNotificationTarget(kind, targetId) {
+        closeNotifyModal();
+        if (kind === "dm") {
+          chatMode = "dm";
+          if (targetId) activeDmId = targetId;
+          clearDmUnread(activeDmId);
+          switchTab("chat");
+        } else {
+          chatMode = "public";
+          if (targetId) activeRoomId = targetId;
+          clearRoomUnread(activeRoomId);
+          switchTab("chat");
+        }
+      }
+
+      function syncNotifyPrefsUI() {
+        const permBtn = document.getElementById("notify-enable-btn");
+        const permLbl = document.getElementById("notify-perm-label");
+        const sndBtn = document.getElementById("notify-sound-btn");
+        if (sndBtn) sndBtn.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+        if (!permBtn || !permLbl) return;
+
+        if (!("Notification" in window)) {
+          permLbl.textContent = "In-app banners & chime active (browser alerts unsupported here)";
+          permBtn.textContent = "In-App Only";
+          permBtn.disabled = true;
+          permBtn.classList.add("opacity-50");
+          return;
+        }
+        const perm = Notification.permission;
+        if (perm === "granted") {
+          permLbl.textContent = "✓ Phone & browser notifications enabled";
+          permBtn.textContent = "Enabled ✓";
+          permBtn.disabled = true;
+          permBtn.className = "px-3 py-1.5 rounded-xl font-semibold bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40 shrink-0";
+        } else if (perm === "denied") {
+          permLbl.textContent = "Blocked — enable notifications in browser/phone settings";
+          permBtn.textContent = "Blocked";
+          permBtn.disabled = true;
+          permBtn.className = "px-3 py-1.5 rounded-xl font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] shrink-0";
+        } else {
+          permLbl.textContent = "Tap to receive instant phone & browser alerts";
+          permBtn.textContent = "Enable Alerts";
+          permBtn.disabled = false;
+          permBtn.className = "px-3 py-1.5 rounded-xl font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0";
+        }
+      }
+
+      function renderNotifyHistory() {
+        const wrap = document.getElementById("notify-history-list");
+        if (!wrap) return;
+        if (!notifyHistory.length) {
+          wrap.innerHTML = `<div class="text-center text-[var(--muted-foreground)] py-8">No new message alerts yet. You'll be notified immediately when someone sends a message!</div>`;
+          return;
+        }
+        wrap.innerHTML = notifyHistory.slice(0, 20).map(item => `
+          <button type="button" data-open-alert="${escapeHtml(item.kind)}" data-alert-target="${escapeHtml(item.targetId)}" class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition space-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold truncate">${escapeHtml(item.title)}</span>
+              <span class="text-[var(--muted-foreground)] shrink-0">${new Date(item.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] truncate">${escapeHtml(item.body)}</p>
+          </button>`).join("");
+        wrap.querySelectorAll("[data-open-alert]").forEach(btn => {
+          btn.addEventListener("click", () => openNotificationTarget(btn.dataset.openAlert, btn.dataset.alertTarget));
+        });
+      }
+
+      function openNotifyModal() {
+        syncNotifyPrefsUI();
+        renderNotifyHistory();
+        notifyModal.classList.remove("hidden");
+      }
+
+      function closeNotifyModal() {
+        notifyModal.classList.add("hidden");
+      }
+
+      function showInAppAlertBanner({ kind, targetId, title, body }) {
+        const region = document.getElementById("msg-alert-region");
+        if (!region) return;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "pointer-events-auto w-full text-left rounded-2xl border border-[var(--primary)]/70 bg-[var(--card)]/98 backdrop-blur shadow-xl p-3.5 flex items-start gap-3 fade-in hover:border-[var(--primary)] transition";
+        card.innerHTML = `
+          <img src="./icons/icon-192.png" alt="" class="w-9 h-9 rounded-xl shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] line-clamp-2 mt-0.5">${escapeHtml(body)}</div>
+          </div>
+          <span class="text-xs font-semibold text-[var(--primary)] shrink-0">View</span>`;
+        card.addEventListener("click", () => {
+          card.remove();
+          openNotificationTarget(kind, targetId);
+        });
+        region.appendChild(card);
+        setTimeout(() => {
+          card.style.opacity = "0";
+          card.style.transition = "opacity 240ms ease";
+          setTimeout(() => card.remove(), 260);
+        }, 5000);
+      }
+
+      async function showSystemNotification({ kind, targetId, title, body, tag }) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+          if ("serviceWorker" in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && typeof reg.showNotification === "function") {
+              await reg.showNotification(title, {
+                body,
+                icon: "./icons/icon-192.png",
+                badge: "./icons/icon-192.png",
+                tag: tag || `${kind}-${targetId}`,
+                renotify: true,
+                data: { kind, targetId }
+              });
+              return;
+            }
+          }
+          const n = new Notification(title, { body, icon: "./icons/icon-192.png", tag: tag || `${kind}-${targetId}` });
+          n.onclick = () => {
+            window.focus();
+            openNotificationTarget(kind, targetId);
+            n.close();
+          };
+        } catch {}
+      }
+
+      function triggerMessageNotification({ msgId, kind, targetId, title, body, isSystem = false }) {
+        if (!msgId || seenMsgIds.has(msgId)) return;
+        seenMsgIds.add(msgId);
+        const me = getActiveUser();
+        if (!me) return;
+
+        const viewingHere = (activeTab === "chat" && document.visibilityState === "visible") && (
+          (kind === "room" && chatMode === "public" && activeRoomId === targetId) ||
+          (kind === "dm" && chatMode === "dm" && activeDmId === targetId)
+        );
+
+        if (!viewingHere && !isSystem) {
+          if (kind === "room") unreadByRoom[targetId] = (unreadByRoom[targetId] || 0) + 1;
+          else unreadByDm[targetId] = (unreadByDm[targetId] || 0) + 1;
+          updateUnreadUI();
+        }
+
+        notifyHistory.unshift({ id: msgId, kind, targetId, title, body, at: Date.now() });
+        if (notifyHistory.length > 40) notifyHistory.length = 40;
+        if (!notifyModal.classList.contains("hidden")) renderNotifyHistory();
+
+        if (!viewingHere) {
+          playMessageChime();
+          showInAppAlertBanner({ kind, targetId, title, body });
+          showSystemNotification({ kind, targetId, title, body, tag: msgId });
+        }
+      }
+
+      function messagePreviewText(msg) {
+        if (!msg) return "New message";
+        if (msg.text) return msg.text;
+        if (msg.videoUrl || msg.videoId || msg.video_url) return `🎥 Sent a short video (${formatDuration(msg.videoDuration ?? msg.video_duration)})`;
+        if (msg.img) return "📷 Sent a picture";
+        return "New message";
+      }
+
+      function seedSeenMessagesFromState() {
+        (state.chatRooms || []).forEach(r => (r.messages || []).forEach(m => { if (m.id) seenMsgIds.add(m.id); }));
+        (state.directMessages || []).forEach(d => (d.messages || []).forEach(m => { if (m.id) seenMsgIds.add(m.id); }));
+      }
+
+      function checkSnapshotForNewMessages(snap) {
+        if (!snap) return;
+        const me = getActiveUser();
+        if (!seenInitialized) {
+          seedSeenMessagesFromState();
+          (snap.chatRooms || []).forEach(r => (r.messages || []).forEach(m => { if (m.id) seenMsgIds.add(m.id); }));
+          (snap.directMessages || []).forEach(d => (d.messages || []).forEach(m => { if (m.id) seenMsgIds.add(m.id); }));
+          seenInitialized = true;
+          return;
+        }
+        if (!me) return;
+
+        (snap.chatRooms || []).forEach(r => {
+          (r.messages || []).forEach(m => {
+            if (!m.id || seenMsgIds.has(m.id)) return;
+            if (m.senderId === me.id) { seenMsgIds.add(m.id); return; }
+            const sender = (snap.members || state.members).find(u => u.id === m.senderId);
+            const disp = getDisplayIdentity(sender, me.id);
+            triggerMessageNotification({
+              msgId: m.id,
+              kind: "room",
+              targetId: r.id,
+              title: `${disp.name} in #${r.name}`,
+              body: messagePreviewText(m)
+            });
+          });
+        });
+
+        (snap.directMessages || []).forEach(dm => {
+          const isMine = Array.isArray(dm.participants) && dm.participants.includes(me.id);
+          if (!isMine) return;
+          (dm.messages || []).forEach(m => {
+            if (!m.id || seenMsgIds.has(m.id)) return;
+            if (m.senderId === me.id) { seenMsgIds.add(m.id); return; }
+            const sender = (snap.members || state.members).find(u => u.id === m.senderId);
+            const disp = getDisplayIdentity(sender, me.id);
+            triggerMessageNotification({
+              msgId: m.id,
+              kind: "dm",
+              targetId: dm.id,
+              title: m.system ? "Identity Update (Private Chat)" : `Private DM · ${disp.name}`,
+              body: messagePreviewText(m),
+              isSystem: Boolean(m.system)
+            });
+          });
+        });
+      }
+
+      // Ultra-fast handler fired directly on Supabase Realtime INSERT before full snapshot pull finishes
+      if (window.AkokoCloud && typeof window.AkokoCloud.onNewMessage === "function") {
+        window.AkokoCloud.onNewMessage((table, row) => {
+          const me = getActiveUser();
+          if (!me || !row || !row.id || seenMsgIds.has(row.id)) return;
+          if (row.sender_id === me.id) { seenMsgIds.add(row.id); return; }
+
+          if (table === "chat_messages") {
+            const room = (state.chatRooms || []).find(r => r.id === row.room_id);
+            const sender = getMemberById(row.sender_id);
+            const disp = getDisplayIdentity(sender, me.id);
+            triggerMessageNotification({
+              msgId: row.id,
+              kind: "room",
+              targetId: row.room_id,
+              title: `${disp.name} in #${room ? room.name : "hangout"}`,
+              body: messagePreviewText(row)
+            });
+          } else if (table === "dm_messages") {
+            const dm = (state.directMessages || []).find(d => d.id === row.dm_id);
+            // If we already know this DM and we're not in it, ignore strictly!
+            if (dm && (!Array.isArray(dm.participants) || !dm.participants.includes(me.id))) return;
+            // If DM thread is brand new (not yet pulled), let checkSnapshotForNewMessages verify participants safely
+            if (!dm) return;
+            const sender = getMemberById(row.sender_id);
+            const disp = getDisplayIdentity(sender, me.id);
+            triggerMessageNotification({
+              msgId: row.id,
+              kind: "dm",
+              targetId: row.dm_id,
+              title: row.system ? "Identity Update (Private Chat)" : `Private DM · ${disp.name}`,
+              body: messagePreviewText(row),
+              isSystem: Boolean(row.system)
+            });
+          }
+        });
+      }
+
+      document.getElementById("header-notify-btn").addEventListener("click", openNotifyModal);
+      document.getElementById("notify-close-btn").addEventListener("click", closeNotifyModal);
+      document.getElementById("notify-enable-btn").addEventListener("click", async () => {
+        if (!("Notification" in window)) return;
+        unlockAudio();
+        try {
+          const perm = await Notification.requestPermission();
+          syncNotifyPrefsUI();
+          if (perm === "granted") {
+            toast("Notifications enabled! You'll get alerted instantly.", "success");
+            showSystemNotification({ kind: "room", targetId: activeRoomId, title: "Akoko Hangout Alerts On", body: "You'll be notified immediately when someone sends a message.", tag: "akoko-welcome" });
+          } else {
+            toast("Alerts not allowed yet — you'll still see in-app banners & badges.", "info");
+          }
+        } catch {}
+      });
+      document.getElementById("notify-sound-btn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(SOUND_PREF_KEY, soundEnabled ? "on" : "off"); } catch {}
+        syncNotifyPrefsUI();
+        if (soundEnabled) playMessageChime();
+      });
+      document.getElementById("notify-clear-btn").addEventListener("click", () => {
+        unreadByRoom = {};
+        unreadByDm = {};
+        updateUnreadUI();
+        if (activeTab === "chat") renderChat();
+        toast("All messages marked as read.", "success");
+      });
+      document.getElementById("notify-test-btn").addEventListener("click", () => {
+        playMessageChime();
+        showInAppAlertBanner({
+          kind: "room",
+          targetId: activeRoomId,
+          title: "Akoko Hangout · Test Alert",
+          body: "Notifications are working! Tap to open chat."
+        });
+        showSystemNotification({
+          kind: "room",
+          targetId: activeRoomId,
+          title: "Akoko Hangout · Test Alert",
+          body: "Notifications are working! Tap to open chat.",
+          tag: "akoko-test"
+        });
+      });
+
+      // Handle clicks routed from Service Worker notifications
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", ev => {
+          if (ev.data?.type === "open_chat_target" && ev.data.data) {
+            openNotificationTarget(ev.data.data.kind || "room", ev.data.data.targetId);
+          }
+        });
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") markVisibleChatRead();
+      });
+
+      seedSeenMessagesFromState();
+      syncNotifyPrefsUI();
+      updateUnreadUI();
+
       // Boot sequence
       preloadAllImages();
       syncAuthGate();
       if (getActiveUser()) {
-        renderOverview();
+        const _np = new URLSearchParams(window.location.search);
+        if (_np.get("notify_kind")) { openNotificationTarget(_np.get("notify_kind"), _np.get("notify_id")); } else { renderOverview(); }
       } else {
         renderFrontPageReel();
         try {

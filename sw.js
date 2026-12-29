@@ -1,5 +1,5 @@
-/* Akoko Hangout Service Worker — Offline shell + always-fresh Supabase sync */
-const CACHE_NAME = "akoko-hangout-pwa-v1";
+/* Akoko Hangout Service Worker — Offline shell, notification click routing & fresh Supabase sync */
+const CACHE_NAME = "akoko-hangout-pwa-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -62,4 +62,27 @@ self.addEventListener("fetch", event => {
       }))
     );
   }
+});
+
+// Route clicks on OS/phone notifications straight to the right room or private DM
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clientList => {
+      for (const client of clientList) {
+        if ("focus" in client) {
+          client.postMessage({ type: "open_chat_target", data });
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        const params = new URLSearchParams();
+        if (data.kind) params.set("notify_kind", data.kind);
+        if (data.targetId) params.set("notify_id", data.targetId);
+        const qs = params.toString();
+        return self.clients.openWindow(qs ? `./?${qs}` : "./");
+      }
+    })
+  );
 });
