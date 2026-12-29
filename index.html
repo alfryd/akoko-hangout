@@ -144,6 +144,152 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
 
+  <!-- ========================================== -->
+  <!-- FRONT PAGE: JOIN & LOG IN GATE             -->
+  <!-- ========================================== -->
+  <div id="auth-front-page" class="min-h-screen flex flex-col justify-between bg-[var(--background)]">
+    <!-- Top Bar -->
+    <div class="border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-[var(--border)]" style="background: color-mix(in srgb, var(--primary) 14%, var(--content));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="9" r="4" fill="var(--chart-2)" />
+              <path d="M2.5 18.5L8.2 11.8L12.6 16.4L15.8 13.2L21.5 18.5H2.5Z" fill="var(--primary)" />
+              <path d="M3 20.5H21" stroke="var(--foreground)" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm sm:text-base font-bold tracking-tight truncate">Akoko Hangout</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate hide-xs">Anonymous Community · Share Pictures · Live Visualizer</div>
+          </div>
+        </div>
+        <div id="front-top-actions" class="flex items-center gap-2 shrink-0">
+          <button id="front-theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
+          <button id="front-goto-login-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">Log In</button>
+          <button id="front-goto-signup-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Join Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Hero + Auth Card -->
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Hero & Live Preview -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-3">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Share pictures, hang out anonymously, and connect with your crew.
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-xl">
+            Join Akoko Hangout with just a private username and password. Everyone starts anonymous until they decide to reveal their identity — share photos, react, chat in rooms, exchange private pics &amp; 3-minute videos, and build your 15-friend circle.
+          </p>
+        </div>
+
+        <!-- Preview Spotlight Card -->
+        <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] aspect-[16/9] max-w-xl shadow-sm">
+          <img id="front-reel-img" src="" alt="Akoko Hangout preview" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="photo-scrim absolute inset-0"></div>
+          <div class="relative h-full flex flex-col justify-end p-4 sm:p-5 text-white gap-1">
+            <div class="flex items-center justify-between text-xs opacity-90">
+              <span id="front-reel-tag" class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm font-semibold">Vibe</span>
+              <span class="font-mono tabular-nums" id="front-stats-line">Shared moments &amp; live rooms</span>
+            </div>
+            <p id="front-reel-caption" class="text-sm sm:text-base font-bold leading-snug"></p>
+          </div>
+        </div>
+
+        <!-- Key Highlights -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="font-bold">📸 Pictures &amp; Viz</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Post photos &amp; live canvas reel</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="font-bold">🔒 Anonymous</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Reveal ID only when you choose</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="font-bold">🎥 Private DMs</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">1-on-1 pics &amp; ≤3 min videos</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="font-bold">👥 15 Friends</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Tight circle with swap flow</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Front-Page Join & Login Card -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-lg font-extrabold tracking-tight">Enter Akoko Hangout</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Create a private account or log in — no email or phone needed.</p>
+        </div>
+
+        <!-- Mode Switch -->
+        <div class="inline-flex w-full items-center gap-1 bg-[var(--content)] p-1 rounded-xl border border-[var(--border)] text-xs">
+          <button id="front-tab-signup" type="button" aria-pressed="true" class="pill-btn flex-1 py-2 rounded-lg font-semibold border border-transparent text-[var(--muted-foreground)] transition">Join (Create Account)</button>
+          <button id="front-tab-login" type="button" aria-pressed="false" class="pill-btn flex-1 py-2 rounded-lg font-semibold border border-transparent text-[var(--muted-foreground)] transition">Log In</button>
+        </div>
+
+        <div id="front-auth-error" class="hidden rounded-xl border border-[var(--error)]/50 bg-[var(--error)]/10 text-[var(--error)] px-3 py-2 text-xs font-semibold"></div>
+
+        <!-- Front Join Form -->
+        <form id="front-join-form" class="space-y-3 text-xs">
+          <label class="block space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">Private Username *</span>
+            <input id="front-join-username" required minlength="3" maxlength="24" autocomplete="username" placeholder="e.g., quiet_akoko_99" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">Password * (remember for login)</span>
+            <input id="front-join-password" type="password" required minlength="4" maxlength="64" autocomplete="new-password" placeholder="At least 4 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-1.5" id="front-join-colors">
+              <span class="text-[var(--muted-foreground)] mr-1">Mask:</span>
+              <button type="button" data-fcolor="#d96a2c" class="front-color-dot w-6 h-6 rounded-full border-2 border-[var(--foreground)]" style="background:#d96a2c" aria-label="Terracotta"></button>
+              <button type="button" data-fcolor="#2a8c82" class="front-color-dot w-6 h-6 rounded-full border-2 border-transparent" style="background:#2a8c82" aria-label="Teal"></button>
+              <button type="button" data-fcolor="#c9932e" class="front-color-dot w-6 h-6 rounded-full border-2 border-transparent" style="background:#c9932e" aria-label="Gold"></button>
+              <button type="button" data-fcolor="#b84a5a" class="front-color-dot w-6 h-6 rounded-full border-2 border-transparent" style="background:#b84a5a" aria-label="Crimson"></button>
+              <button type="button" data-fcolor="#456b96" class="front-color-dot w-6 h-6 rounded-full border-2 border-transparent" style="background:#456b96" aria-label="Slate blue"></button>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-sm">Join Anonymously</button>
+          <p class="text-[var(--muted-foreground)] text-center">Your private username is never shown publicly.</p>
+        </form>
+
+        <!-- Front Login Form -->
+        <form id="front-login-form" class="hidden space-y-3 text-xs">
+          <label class="block space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">Private Username</span>
+            <input id="front-login-username" required autocomplete="username" placeholder="Your private username" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">Password</span>
+            <input id="front-login-password" type="password" required autocomplete="current-password" placeholder="Your password" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-sm">Log In to Hangout</button>
+        </form>
+
+        <!-- Owner & Demo Login Info -->
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-xs text-[var(--muted-foreground)]">
+          <summary class="cursor-pointer font-semibold text-[var(--foreground)]">Owner &amp; sample logins</summary>
+          <div class="mt-2 space-y-1.5 leading-relaxed">
+            <div><strong class="text-[var(--foreground)]">Owner (create rooms):</strong> <code class="px-1 rounded bg-[var(--card)]">owner</code> / <code class="px-1 rounded bg-[var(--card)]">akoko2026</code></div>
+            <div><strong class="text-[var(--foreground)]">Members:</strong> <code class="px-1 rounded bg-[var(--card)]">anon_01</code> … <code class="px-1 rounded bg-[var(--card)]">anon_20</code> / <code class="px-1 rounded bg-[var(--card)]">akoko123</code></div>
+            <div>Open two browser tabs to test real-time user-to-user chat &amp; picture sharing side-by-side!</div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <footer class="border-t border-[var(--border)] py-4 px-4 sm:px-6 text-center text-xs text-[var(--muted-foreground)]">
+      Akoko Hangout — Built for moments, marketing, anonymous community &amp; private media sharing.
+    </footer>
+  </div>
+
+  <!-- Authenticated App Shell -->
+  <div id="app-shell" class="hidden">
   <!-- Sticky App Header -->
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -1018,6 +1164,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- ========================================== -->
   <!-- MODAL: SEND PICTURE COMPOSER               -->
@@ -1318,6 +1465,24 @@
       "use strict";
 
       const STORAGE_KEY = "akoko_hangout_state_v3";
+      const SESSION_USER_KEY = "akoko_session_user_v1";
+      const SYNC_CHANNEL_NAME = "akoko_hangout_sync_v1";
+      let syncChannel = null;
+      try {
+        if (typeof BroadcastChannel === "function") {
+          syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+        }
+      } catch {}
+
+      function getSessionUserId() {
+        try { return sessionStorage.getItem(SESSION_USER_KEY) || null; } catch { return null; }
+      }
+      function setSessionUserId(id) {
+        try {
+          if (id) sessionStorage.setItem(SESSION_USER_KEY, id);
+          else sessionStorage.removeItem(SESSION_USER_KEY);
+        } catch {}
+      }
       const MAX_FRIENDS = 15;
       const MAX_DM_VIDEO_SECONDS = 180; // 3 minutes strict limit
       const OWNER_ID = "u_owner";
@@ -1793,6 +1958,7 @@
             {
               id: "p_hills",
               caption: "Golden hour over the hills — the whole courtyard went quiet just to watch this sky.",
+              authorId: "u_tunde",
               author: "Tunde A.",
               location: "Ikare Hills View",
               tag: "Vibe",
@@ -1810,6 +1976,7 @@
             {
               id: "p_rooftop",
               caption: "String lights lit up right at 7 PM. Cozy tables, cool breeze, zero rush.",
+              authorId: "u_amaka",
               author: "Amaka O.",
               location: "Rooftop Lounge, Akungba",
               tag: "Vibe",
@@ -1826,6 +1993,7 @@
             {
               id: "p_feast",
               caption: "Peppered suya platter & chilled citrus punch disappeared in ten minutes flat!",
+              authorId: "u_kola",
               author: "Kola B.",
               location: "Grill Corner",
               tag: "Food",
@@ -1842,6 +2010,7 @@
             {
               id: "p_stage",
               caption: "Acoustic Afrobeats & live soundcheck warming up the main stage.",
+              authorId: "u_yomi",
               author: "DJ Yomi",
               location: "Main Courtyard Stage",
               tag: "Stage",
@@ -1856,6 +2025,7 @@
             {
               id: "p_crew",
               caption: "Full crew energy! Big love to everyone who came through from Oka & Ikare.",
+              authorId: "u_chidi",
               author: "Chidi M.",
               location: "Akoko Courtyard",
               tag: "Crew",
@@ -1872,6 +2042,7 @@
             {
               id: "p_promo",
               caption: "Official visual identity for the upcoming December Hangout edition.",
+              authorId: "u_owner",
               author: "Akoko Team",
               location: "Studio Drop",
               tag: "Promo",
@@ -1952,7 +2123,7 @@
               { id: "si_3", name: "Sound & Lighting", amount: 18000 }
             ]
           },
-          activeUserId: OWNER_ID,
+          activeUserId: null,
           ...buildSeedSocial()
         };
       }
@@ -2083,20 +2254,19 @@
           if (!Array.isArray(parsed.directMessages)) {
             parsed.directMessages = defaults.directMessages;
           }
-          if (!parsed.activeUserId || !parsed.members.some(m => m.id === parsed.activeUserId)) {
-            parsed.activeUserId = OWNER_ID;
-          }
+          const sessId = getSessionUserId();
+          parsed.activeUserId = (sessId && parsed.members.some(m => m.id === sessId)) ? sessId : null;
           return parsed;
         } catch {
           return buildDefaultState();
         }
       }
 
-      function saveState() {
+      function saveState(skipBroadcast = false) {
         try {
-          // Strip sample photo data URIs & ephemeral session video markers before saving to localStorage
           const slim = {
             ...state,
+            activeUserId: null, // session lives per-tab in sessionStorage
             photos: state.photos.map(p => p.isSample ? { ...p, src: "" } : p),
             directMessages: (state.directMessages || []).map(dm => ({
               ...dm,
@@ -2104,10 +2274,39 @@
             }))
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+          if (!skipBroadcast && syncChannel) {
+            try { syncChannel.postMessage({ type: "state_updated", at: Date.now() }); } catch {}
+          }
         } catch {
           // Ignore quota/sandbox errors gracefully; state stays live in memory
         }
       }
+
+      function syncStateFromStorage() {
+        try {
+          const prevSession = getSessionUserId();
+          const fresh = loadState();
+          // Preserve in-memory user-uploaded photos if storage quota prevented saving them
+          const freshIds = new Set(fresh.photos.map(p => p.id));
+          state.photos.forEach(p => {
+            if (!p.isSample && !freshIds.has(p.id)) fresh.photos.unshift(p);
+          });
+          fresh.activeUserId = (prevSession && fresh.members.some(m => m.id === prevSession)) ? prevSession : null;
+          state = fresh;
+          preloadAllImages();
+          if (state.activeUserId) refreshAllViews();
+          else renderFrontPageReel();
+        } catch {}
+      }
+
+      if (syncChannel) {
+        syncChannel.addEventListener("message", ev => {
+          if (ev.data?.type === "state_updated") syncStateFromStorage();
+        });
+      }
+      window.addEventListener("storage", ev => {
+        if (ev.key === STORAGE_KEY) syncStateFromStorage();
+      });
 
       let state = loadState();
       let activeTab = "overview";
@@ -2487,7 +2686,7 @@
               <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-                    <span class="font-semibold text-[var(--foreground)] truncate">${escapeHtml(p.author)}</span>
+                    <span class="font-semibold text-[var(--foreground)] truncate">${escapeHtml(p.authorId ? getDisplayIdentity(getMemberById(p.authorId), state.activeUserId).name : p.author)}</span>
                     <span class="truncate">${escapeHtml(p.location)}</span>
                   </div>
                   <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(p.caption)}</p>
@@ -2501,7 +2700,8 @@
                       <span>🔥</span><span>${p.reactions?.["🔥"] || 0}</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
+                  <div class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                    ${p.authorId && p.authorId !== state.activeUserId ? `<button type="button" data-photo-dm="${escapeHtml(p.authorId)}" title="Message author privately" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold">DM</button>` : ""}
                     <button type="button" data-open-photo="${escapeHtml(p.id)}" class="hover:text-[var(--foreground)] font-mono tabular-nums">💬 ${p.comments?.length || 0}</button>
                     <span class="font-mono tabular-nums" title="Total reactions">★ ${totalRx}</span>
                   </div>
@@ -2515,6 +2715,9 @@
         });
         grid.querySelectorAll("[data-react-photo]").forEach(btn => {
           btn.addEventListener("click", () => toggleReaction(btn.dataset.reactPhoto, btn.dataset.emoji));
+        });
+        grid.querySelectorAll("[data-photo-dm]").forEach(btn => {
+          btn.addEventListener("click", () => openDirectMessageWith(btn.dataset.photoDm));
         });
       }
 
@@ -2667,6 +2870,7 @@
             const newPhoto = {
               id: uid("p"),
               caption: f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ") || "Akoko Hangout moment",
+              authorId: getActiveUser()?.id || null,
               author: getDisplayIdentity(getActiveUser()).name,
               location: "Akoko Hangout",
               tag: "Vibe",
@@ -2715,6 +2919,7 @@
         const newPhoto = {
           id: uid("p"),
           caption,
+          authorId: getActiveUser()?.id || null,
           author,
           location,
           tag,
@@ -2757,7 +2962,7 @@
         img.src = photo.src;
         img.alt = photo.caption;
         img.style.filter = FILTER_CSS[photo.filter] || "none";
-        document.getElementById("lb-author").textContent = photo.author;
+        document.getElementById("lb-author").textContent = photo.authorId ? getDisplayIdentity(getMemberById(photo.authorId), state.activeUserId).name : photo.author;
         document.getElementById("lb-location").textContent = photo.location;
         document.getElementById("lb-caption").textContent = photo.caption;
 
@@ -2845,7 +3050,7 @@
         const photo = state.photos.find(p => p.id === lightboxPhotoId);
         if (!text || !photo) return;
         photo.comments = photo.comments || [];
-        photo.comments.push({ id: uid("c"), author: "You", text, at: Date.now() });
+        const _cu = getActiveUser(); photo.comments.push({ id: uid("c"), authorId: _cu?.id || null, author: getDisplayIdentity(_cu).name, text, at: Date.now() });
         input.value = "";
         saveState();
         renderLightboxContent(photo);
@@ -3744,7 +3949,8 @@
       let revealContext = { scope: "global", targetUserId: null, dmId: null };
 
       function getActiveUser() {
-        return state.members.find(m => m.id === state.activeUserId) || state.members[0];
+        if (!state.activeUserId) return null;
+        return state.members.find(m => m.id === state.activeUserId) || null;
       }
 
       function getMemberById(id) {
@@ -3884,11 +4090,166 @@
       });
 
       document.getElementById("modal-logout-btn").addEventListener("click", () => {
-        openAccountModal("login");
-        document.getElementById("login-username").value = "";
-        document.getElementById("login-password").value = "";
-        document.getElementById("login-username").focus();
-        toast("Enter a private username & password to switch or log in.", "info");
+        state.activeUserId = null;
+        activeDmId = null;
+        batchSelectedIds.clear();
+        setSessionUserId(null);
+        closeAccountModal();
+        syncAuthGate();
+        toast("Logged out. Sign in or join anytime from the front page.", "info");
+      });
+
+      // Shared signup/login handlers used by BOTH front page and account modal
+      function performSignup({ usernameRaw, password, color, onError, onSuccess }) {
+        const username = normalizeUsername(usernameRaw);
+        if (!/^[a-z0-9_.-]{3,24}$/.test(username)) {
+          onError("Username must be 3–24 characters using letters, numbers, _, ., or -.");
+          return;
+        }
+        if (password.length < 4) {
+          onError("Password must be at least 4 characters.");
+          return;
+        }
+        if (state.members.some(m => normalizeUsername(m.username) === username)) {
+          onError("That private username is already taken. Log in instead or choose another.");
+          return;
+        }
+        const id = uid("u");
+        const alias = generateAnonAlias();
+        const newMember = {
+          id,
+          username,
+          salt: id,
+          passwordHash: hashPassword(password, id),
+          anonAlias: alias,
+          realName: "",
+          spot: "",
+          bio: "Anonymous Akoko Hangout member",
+          color: color || "#d96a2c",
+          isOwner: false,
+          identityRevealed: false,
+          revealedTo: [],
+          joinedAt: Date.now(),
+          friends: []
+        };
+        state.members.push(newMember);
+        state.activeUserId = newMember.id;
+        setSessionUserId(newMember.id);
+        activeDmId = null;
+        batchSelectedIds.clear();
+        saveState();
+        syncAuthGate();
+        refreshAllViews();
+        onSuccess(newMember);
+        toast(`Joined as ${alias}! Your username stays private and you are anonymous until you reveal.`, "success");
+      }
+
+      function performLogin({ usernameRaw, password, onError, onSuccess }) {
+        const username = normalizeUsername(usernameRaw);
+        const member = state.members.find(m => normalizeUsername(m.username) === username);
+        if (!member || member.passwordHash !== hashPassword(password, member.salt || member.id)) {
+          onError("Invalid private username or password. Please try again.");
+          return;
+        }
+        state.activeUserId = member.id;
+        setSessionUserId(member.id);
+        activeDmId = null;
+        batchSelectedIds.clear();
+        saveState();
+        syncAuthGate();
+        refreshAllViews();
+        onSuccess(member);
+        const disp = getDisplayIdentity(member, member.id);
+        toast(`Welcome back, ${disp.name}${member.isOwner ? " (Owner)" : ""}!`, "success");
+      }
+
+      // Front Page Auth Gate Controls
+      let frontSelectedColor = "#d96a2c";
+      let frontReelIdx = 0;
+      const frontAuthError = document.getElementById("front-auth-error");
+      function showFrontAuthError(msg) {
+        if (!msg) {
+          frontAuthError.classList.add("hidden");
+          frontAuthError.textContent = "";
+          return;
+        }
+        frontAuthError.textContent = msg;
+        frontAuthError.classList.remove("hidden");
+      }
+      function setFrontAuthTab(mode) {
+        showFrontAuthError("");
+        const isSignup = mode === "signup";
+        document.getElementById("front-tab-signup").setAttribute("aria-pressed", isSignup ? "true" : "false");
+        document.getElementById("front-tab-login").setAttribute("aria-pressed", isSignup ? "false" : "true");
+        document.getElementById("front-join-form").classList.toggle("hidden", !isSignup);
+        document.getElementById("front-login-form").classList.toggle("hidden", isSignup);
+      }
+      function syncAuthGate() {
+        const loggedIn = Boolean(getActiveUser());
+        document.getElementById("auth-front-page").classList.toggle("hidden", loggedIn);
+        document.getElementById("app-shell").classList.toggle("hidden", !loggedIn);
+        if (!loggedIn) renderFrontPageReel();
+        else updateHeaderProfile();
+      }
+      function renderFrontPageReel() {
+        if (!state.photos.length) return;
+        frontReelIdx = ((frontReelIdx % state.photos.length) + state.photos.length) % state.photos.length;
+        const p = state.photos[frontReelIdx];
+        const img = document.getElementById("front-reel-img");
+        if (img) img.src = p.src;
+        const tag = document.getElementById("front-reel-tag");
+        if (tag) tag.textContent = p.tag;
+        const cap = document.getElementById("front-reel-caption");
+        if (cap) cap.textContent = p.caption;
+        const stats = document.getElementById("front-stats-line");
+        if (stats) stats.textContent = `${state.photos.length} photos · ${state.members.length} members · ${state.chatRooms.length} rooms`;
+      }
+      setInterval(() => {
+        if (!getActiveUser() && state.photos.length > 1) {
+          frontReelIdx++;
+          renderFrontPageReel();
+        }
+      }, 4500);
+
+      document.getElementById("front-tab-signup").addEventListener("click", () => setFrontAuthTab("signup"));
+      document.getElementById("front-tab-login").addEventListener("click", () => setFrontAuthTab("login"));
+      document.getElementById("front-goto-login-btn").addEventListener("click", () => {
+        setFrontAuthTab("login");
+        document.getElementById("front-login-username").focus();
+      });
+      document.getElementById("front-goto-signup-btn").addEventListener("click", () => {
+        setFrontAuthTab("signup");
+        document.getElementById("front-join-username").focus();
+      });
+      document.querySelectorAll(".front-color-dot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          frontSelectedColor = btn.dataset.fcolor;
+          document.querySelectorAll(".front-color-dot").forEach(d => {
+            d.classList.toggle("border-[var(--foreground)]", d === btn);
+            d.classList.toggle("border-transparent", d !== btn);
+          });
+        });
+      });
+      document.getElementById("front-join-form").addEventListener("submit", e => {
+        e.preventDefault();
+        showFrontAuthError("");
+        performSignup({
+          usernameRaw: document.getElementById("front-join-username").value,
+          password: document.getElementById("front-join-password").value,
+          color: frontSelectedColor,
+          onError: showFrontAuthError,
+          onSuccess: () => { e.target.reset(); switchTab("overview"); }
+        });
+      });
+      document.getElementById("front-login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        showFrontAuthError("");
+        performLogin({
+          usernameRaw: document.getElementById("front-login-username").value,
+          password: document.getElementById("front-login-password").value,
+          onError: showFrontAuthError,
+          onSuccess: () => { e.target.reset(); switchTab("overview"); }
+        });
       });
 
       document.querySelectorAll(".join-color-dot").forEach(btn => {
@@ -3905,76 +4266,24 @@
       document.getElementById("join-form").addEventListener("submit", e => {
         e.preventDefault();
         showAuthError("");
-        const rawUser = document.getElementById("join-username").value;
-        const username = normalizeUsername(rawUser);
-        const password = document.getElementById("join-password").value;
-
-        if (!/^[a-z0-9_.-]{3,24}$/.test(username)) {
-          showAuthError("Username must be 3–24 characters using letters, numbers, _, ., or -.");
-          return;
-        }
-        if (password.length < 4) {
-          showAuthError("Password must be at least 4 characters.");
-          return;
-        }
-        if (state.members.some(m => normalizeUsername(m.username) === username)) {
-          showAuthError("That private username is already taken. Log in instead or choose another.");
-          return;
-        }
-
-        const id = uid("u");
-        const alias = generateAnonAlias();
-        const newMember = {
-          id,
-          username,
-          salt: id,
-          passwordHash: hashPassword(password, id),
-          anonAlias: alias,
-          realName: "",
-          spot: "",
-          bio: "Anonymous Akoko Hangout member",
+        performSignup({
+          usernameRaw: document.getElementById("join-username").value,
+          password: document.getElementById("join-password").value,
           color: joinSelectedColor,
-          isOwner: false,
-          identityRevealed: false,
-          revealedTo: [],
-          joinedAt: Date.now(),
-          friends: []
-        };
-        state.members.push(newMember);
-        state.activeUserId = newMember.id;
-        activeDmId = null;
-        batchSelectedIds.clear();
-        document.getElementById("join-form").reset();
-        saveState();
-        updateHeaderProfile();
-        closeAccountModal();
-        refreshAllViews();
-        toast(`Joined as ${alias}! Your username stays private and you are anonymous until you reveal.`, "success");
+          onError: showAuthError,
+          onSuccess: () => { e.target.reset(); closeAccountModal(); }
+        });
       });
 
-      // Strict Username + Password Login
       document.getElementById("login-form").addEventListener("submit", e => {
         e.preventDefault();
         showAuthError("");
-        const username = normalizeUsername(document.getElementById("login-username").value);
-        const password = document.getElementById("login-password").value;
-
-        const member = state.members.find(m => normalizeUsername(m.username) === username);
-        if (!member || member.passwordHash !== hashPassword(password, member.salt || member.id)) {
-          showAuthError("Invalid private username or password. Please try again.");
-          return;
-        }
-
-        state.activeUserId = member.id;
-        activeDmId = null;
-        batchSelectedIds.clear();
-        document.getElementById("login-form").reset();
-        saveState();
-        updateHeaderProfile();
-        closeAccountModal();
-        refreshAllViews();
-        const disp = getDisplayIdentity(member, member.id);
-        toast(`Logged in as ${disp.name}${member.isOwner ? " (Owner)" : ""}.`, "success");
+        performLogin({
+          usernameRaw: document.getElementById("login-username").value,
+          password: document.getElementById("login-password").value,
+          onError: showAuthError,
+          onSuccess: () => { e.target.reset(); closeAccountModal(); }
+        });
       });
 
       // ==========================================
@@ -3984,6 +4293,7 @@
 
       function openRevealModal({ scope = "global", targetUserId = null, dmId = null } = {}) {
         const me = getActiveUser();
+        if (!me) return;
         revealContext = { scope, targetUserId, dmId };
         const hideBtn = document.getElementById("reveal-hide-btn");
         const nameInput = document.getElementById("reveal-real-name");
@@ -4656,6 +4966,7 @@
           const newPhoto = {
             id: uid("p"),
             caption: text || `Shared in #${room.name}`,
+            authorId: me.id,
             author: disp.name,
             location: `#${room.name}`,
             tag: "Crew",
@@ -4684,7 +4995,7 @@
       // PRIVATE 1-ON-1 CHATS (PICS & MAX 3-MIN VIDEO)
       // ==========================================
       function getMyDirectMessages() {
-        const meId = getActiveUser().id;
+        const _au = getActiveUser(); if (!_au) return []; const meId = _au.id;
         return (state.directMessages || [])
           .filter(dm => Array.isArray(dm.participants) && dm.participants.length === 2 && dm.participants.includes(meId))
           .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -5066,6 +5377,10 @@
       });
 
       function refreshAllViews() {
+        if (!getActiveUser()) {
+          renderFrontPageReel();
+          return;
+        }
         renderKPIs();
         updateHeaderProfile();
         if (activeTab === "overview") renderOverview();
@@ -5086,18 +5401,22 @@
       });
 
 
-      // Standalone light/dark theme toggle (persists preference)
+      // Standalone light/dark theme toggle (synced across front page & app)
       (function initStandaloneTheme() {
         const THEME_KEY = "akoko_theme_pref";
-        const btn = document.getElementById("theme-toggle-btn");
+        const btns = [
+          document.getElementById("theme-toggle-btn"),
+          document.getElementById("front-theme-toggle-btn")
+        ].filter(Boolean);
         function isDarkNow() {
           const t = document.documentElement.getAttribute("data-theme");
           if (t === "dark") return true;
           if (t === "light") return false;
           return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         }
-        function syncIcon() {
-          if (btn) btn.textContent = isDarkNow() ? "☀️" : "🌙";
+        function syncIcons() {
+          const icon = isDarkNow() ? "☀️" : "🌙";
+          btns.forEach(b => { b.textContent = icon; });
         }
         try {
           const saved = localStorage.getItem(THEME_KEY);
@@ -5105,22 +5424,26 @@
             document.documentElement.setAttribute("data-theme", saved);
           }
         } catch {}
-        syncIcon();
-        if (btn) {
+        syncIcons();
+        btns.forEach(btn => {
           btn.addEventListener("click", () => {
             const next = isDarkNow() ? "light" : "dark";
             document.documentElement.setAttribute("data-theme", next);
             try { localStorage.setItem(THEME_KEY, next); } catch {}
-            syncIcon();
+            syncIcons();
             window.dispatchEvent(new Event("themechange"));
           });
-        }
+        });
       })();
 
       // Boot sequence
       preloadAllImages();
-      updateHeaderProfile();
-      renderOverview();
+      syncAuthGate();
+      if (getActiveUser()) {
+        renderOverview();
+      } else {
+        renderFrontPageReel();
+      }
       updateCountdown();
       buildInviteMessage();
       requestAnimationFrame(drawVizFrame);
