@@ -200,7 +200,7 @@ create or replace function public.akoko_signup(
 ) returns public.members
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_user text := lower(trim(p_username));
@@ -234,7 +234,7 @@ create or replace function public.akoko_login(
 ) returns public.members
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_user text := lower(trim(p_username));
@@ -259,7 +259,7 @@ create or replace function public.akoko_update_friends(
 ) returns public.members
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_clean text[];
@@ -288,7 +288,7 @@ create or replace function public.akoko_update_identity(
 ) returns public.members
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_row public.members;
@@ -328,7 +328,7 @@ create or replace function public.akoko_owner_create_room(
 ) returns public.chat_rooms
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_is_owner boolean;
@@ -357,7 +357,7 @@ create or replace function public.akoko_owner_delete_room(
 ) returns void
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_is_owner boolean;
@@ -441,6 +441,19 @@ create policy "akoko_media_read" on storage.objects
 
 create policy "akoko_media_upload" on storage.objects
   for insert with check (bucket_id = 'akoko-media');
+
+
+-- Required explicit table grants for newer Supabase sb_publishable_ keys
+grant usage on schema public to anon, authenticated;
+grant select on public.members to anon, authenticated;
+grant select on public.chat_rooms to anon, authenticated;
+grant select, insert, update, delete on public.photos to anon, authenticated;
+grant select, insert on public.photo_comments to anon, authenticated;
+grant select, insert, update on public.chat_messages to anon, authenticated;
+grant select, insert, update on public.direct_messages to anon, authenticated;
+grant select, insert, update on public.dm_messages to anon, authenticated;
+grant select, insert, update on public.events to anon, authenticated;
+grant select, insert, update on public.polls to anon, authenticated;
 
 -- Allow the public anon client key to invoke Akoko Hangout RPCs
 grant execute on function public.akoko_signup(text, text, text, text) to anon, authenticated;

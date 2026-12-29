@@ -6,6 +6,8 @@
   <title>Akoko Hangout — Share Pictures, Visualize &amp; Promote</title>
   <meta name="description" content="Akoko Hangout is an interactive community hub with picture sharing, live visualizers, marketing flyer tools, polls, bill splitting, and event countdowns." />
   <script src="./tailwindcss.min.js"></script>
+  <script src="./supabase.min.js"></script>
+  <script src="./supabase-sync.js"></script>
   <style>
 
     :root {
@@ -165,6 +167,7 @@
           </div>
         </div>
         <div id="front-top-actions" class="flex items-center gap-2 shrink-0">
+          <span id="front-cloud-status" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Connecting…</span>
           <button id="front-theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
           <button id="front-goto-login-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">Log In</button>
           <button id="front-goto-signup-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Join Now</button>
@@ -322,6 +325,7 @@
 
         <!-- Action CTA & Active Profile -->
         <div class="flex items-center gap-2 shrink-0">
+          <span id="cloud-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Syncing…</span>
           <button id="theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
           <button id="header-account-btn" type="button" title="Login, Sign Up, or Manage Identity" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition whitespace-nowrap max-w-[165px] sm:max-w-[215px]">
             <span id="header-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:var(--primary)">?</span>
@@ -2751,6 +2755,7 @@
           photo.reactions[emoji] = (photo.reactions[emoji] || 0) + 1;
         }
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updatePhotoReactions(photo.id, photo.reactions).catch(() => {}); }
         renderKPIs();
         if (activeTab === "gallery") renderGallery();
         if (activeTab === "overview") renderOverview();
@@ -2885,6 +2890,7 @@
             state.photos.unshift(newPhoto);
             lastAddedId = newPhoto.id;
             getCachedImage(newPhoto);
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addPhoto(newPhoto).then(url => { newPhoto.src = url; saveState(true); }).catch(() => {}); }
             added++;
           } catch (err) {
             if (!firstErr) firstErr = err;
@@ -2937,6 +2943,9 @@
         saveState();
         closeComposer();
         refreshAllViews();
+        if (window.AkokoCloud?.isReady()) {
+          window.AkokoCloud.addPhoto(newPhoto).then(url => { newPhoto.src = url; saveState(true); }).catch(err => toast("Cloud sync warning: " + err.message, "error"));
+        }
         toast("Picture sent! Now live in Gallery, Visualizer & Flyer Studio.", "success");
       });
 
@@ -3034,10 +3043,12 @@
           setTimeout(() => { if (pendingDeleteId === lightboxPhotoId) pendingDeleteId = null; }, 3500);
           return;
         }
-        state.photos = state.photos.filter(p => p.id !== lightboxPhotoId);
-        if (flyerPhotoId === lightboxPhotoId) flyerPhotoId = state.photos[0]?.id || null;
+        const _delId = lightboxPhotoId;
+        state.photos = state.photos.filter(p => p.id !== _delId);
+        if (flyerPhotoId === _delId) flyerPhotoId = state.photos[0]?.id || null;
         pendingDeleteId = null;
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.deletePhoto(_delId).catch(() => {}); }
         closeLightbox();
         refreshAllViews();
         toast("Picture removed from gallery.", "success");
@@ -3050,9 +3061,10 @@
         const photo = state.photos.find(p => p.id === lightboxPhotoId);
         if (!text || !photo) return;
         photo.comments = photo.comments || [];
-        const _cu = getActiveUser(); photo.comments.push({ id: uid("c"), authorId: _cu?.id || null, author: getDisplayIdentity(_cu).name, text, at: Date.now() });
+        const _cu = getActiveUser(); const _newC = { id: uid("c"), authorId: _cu?.id || null, author: getDisplayIdentity(_cu).name, text, at: Date.now() }; photo.comments.push(_newC);
         input.value = "";
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addPhotoComment(photo.id, _newC).catch(() => {}); }
         renderLightboxContent(photo);
         if (activeTab === "gallery") renderGallery();
         toast("Comment posted!", "success");
@@ -3622,6 +3634,7 @@
         ev.joined = !ev.joined;
         ev.rsvps = Math.max(0, ev.rsvps + (ev.joined ? 1 : -1));
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateEventRsvps(ev.id, ev.rsvps).catch(() => {}); }
         renderKPIs();
         if (activeTab === "overview") renderOverview();
         if (activeTab === "marketing") renderMarketingEvents();
@@ -3672,6 +3685,7 @@
         state.photos.unshift(newPhoto);
         getCachedImage(newPhoto);
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addPhoto(newPhoto).then(url => { newPhoto.src = url; saveState(true); }).catch(() => {}); }
         refreshAllViews();
         toast("Flyer posted straight to the Gallery & Visualizer!", "success");
       });
@@ -3698,6 +3712,7 @@
         };
         state.events.unshift(ev);
         state.countdown = { title: ev.title, date: ev.date };
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addEvent(ev).catch(() => {}); }
         addEventForm.reset();
         addEventForm.classList.add("hidden");
         saveState();
@@ -3801,6 +3816,7 @@
             if (next) next.votes++;
             poll.votedOptionId = optId;
             saveState();
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updatePollOptions(poll.id, poll.options).catch(() => {}); }
             renderKPIs();
             renderPolls();
             toast("Vote counted!", "success");
@@ -3820,12 +3836,9 @@
           document.getElementById("poll-opt-3").value.trim()
         ].filter(Boolean);
         if (!q || opts.length < 2) return;
-        state.polls.unshift({
-          id: uid("poll"),
-          question: q,
-          votedOptionId: null,
-          options: opts.map(label => ({ id: uid("opt"), label, votes: 0 }))
-        });
+        const _newPoll = { id: uid("poll"), question: q, votedOptionId: null, options: opts.map(label => ({ id: uid("opt"), label, votes: 0 })) };
+        state.polls.unshift(_newPoll);
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addPoll(_newPoll).catch(() => {}); }
         newPollForm.reset();
         newPollForm.classList.add("hidden");
         saveState();
@@ -3940,7 +3953,7 @@
       let chatMode = "public"; // "public" | "dm"
       let activeDmId = null;
       let pendingChatImg = "";
-      let pendingDmAttachment = null; // { kind: "image"|"video", src, duration, name, videoId }
+      let pendingDmAttachment = null; // { kind: "image"|"video", src, duration, name, videoId, file }
       const dmVideoBlobUrls = new Map(); // videoId -> object URL (in-session only, zero FileReader)
       let batchSelectedIds = new Set();
       let swapIncomingIds = [];
@@ -4100,7 +4113,7 @@
       });
 
       // Shared signup/login handlers used by BOTH front page and account modal
-      function performSignup({ usernameRaw, password, color, onError, onSuccess }) {
+      async function performSignup({ usernameRaw, password, color, onError, onSuccess }) {
         const username = normalizeUsername(usernameRaw);
         if (!/^[a-z0-9_.-]{3,24}$/.test(username)) {
           onError("Username must be 3–24 characters using letters, numbers, _, ., or -.");
@@ -4110,12 +4123,30 @@
           onError("Password must be at least 4 characters.");
           return;
         }
+        const alias = generateAnonAlias();
+        if (window.AkokoCloud && window.AkokoCloud.isReady()) {
+          try {
+            const created = await window.AkokoCloud.signup({ username, password, anonAlias: alias, color: color || "#d96a2c" });
+            if (!state.members.some(m => m.id === created.id)) state.members.push(created);
+            state.activeUserId = created.id;
+            setSessionUserId(created.id);
+            activeDmId = null;
+            batchSelectedIds.clear();
+            saveState();
+            syncAuthGate();
+            refreshAllViews();
+            onSuccess(created);
+            toast(`Joined live as ${created.anonAlias}! Your username stays private.`, "success");
+          } catch (err) {
+            onError(err.message || "Could not create account.");
+          }
+          return;
+        }
         if (state.members.some(m => normalizeUsername(m.username) === username)) {
           onError("That private username is already taken. Log in instead or choose another.");
           return;
         }
         const id = uid("u");
-        const alias = generateAnonAlias();
         const newMember = {
           id,
           username,
@@ -4144,8 +4175,29 @@
         toast(`Joined as ${alias}! Your username stays private and you are anonymous until you reveal.`, "success");
       }
 
-      function performLogin({ usernameRaw, password, onError, onSuccess }) {
+      async function performLogin({ usernameRaw, password, onError, onSuccess }) {
         const username = normalizeUsername(usernameRaw);
+        if (window.AkokoCloud && window.AkokoCloud.isReady()) {
+          try {
+            const member = await window.AkokoCloud.login({ username, password });
+            const idx = state.members.findIndex(m => m.id === member.id);
+            if (idx >= 0) state.members[idx] = member;
+            else state.members.push(member);
+            state.activeUserId = member.id;
+            setSessionUserId(member.id);
+            activeDmId = null;
+            batchSelectedIds.clear();
+            saveState();
+            syncAuthGate();
+            refreshAllViews();
+            onSuccess(member);
+            const disp = getDisplayIdentity(member, member.id);
+            toast(`Welcome back, ${disp.name}${member.isOwner ? " (Owner)" : ""}!`, "success");
+          } catch (err) {
+            onError(err.message || "Invalid private username or password.");
+          }
+          return;
+        }
         const member = state.members.find(m => normalizeUsername(m.username) === username);
         if (!member || member.passwordHash !== hashPassword(password, member.salt || member.id)) {
           onError("Invalid private username or password. Please try again.");
@@ -4345,17 +4397,16 @@
           me.revealedTo = (me.revealedTo || []).filter(id => id !== revealContext.targetUserId);
           const dm = state.directMessages.find(d => d.id === revealContext.dmId);
           if (dm) {
-            dm.messages.push({
-              id: uid("dmm"),
-              system: true,
-              text: `${me.anonAlias} switched back to anonymous in this chat.`,
-              createdAt: Date.now()
-            });
+            const _sysHide = { id: uid("dmm"), system: true, text: `${me.anonAlias} switched back to anonymous in this chat.`, createdAt: Date.now() };
+            dm.messages.push(_sysHide);
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addDmMessage(dm.id, _sysHide).catch(() => {}); }
             dm.updatedAt = Date.now();
           }
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateIdentity({ memberId: me.id, realName: me.realName, spot: me.spot, revealTarget: revealContext.targetUserId, revealToTarget: false }).catch(() => {}); }
           toast("Identity hidden again in this private chat.", "info");
         } else {
           me.identityRevealed = false;
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateIdentity({ memberId: me.id, realName: me.realName, spot: me.spot, globalReveal: false }).catch(() => {}); }
           toast(`You are anonymous again (${me.anonAlias}).`, "info");
         }
         saveState();
@@ -4378,17 +4429,16 @@
           if (!wasRevealed) me.revealedTo.push(revealContext.targetUserId);
           const dm = state.directMessages.find(d => d.id === revealContext.dmId);
           if (dm && !wasRevealed) {
-            dm.messages.push({
-              id: uid("dmm"),
-              system: true,
-              text: `${me.anonAlias} revealed their identity as ${realName}${me.spot ? ` (${me.spot})` : ""}.`,
-              createdAt: Date.now()
-            });
+            const _sysRev = { id: uid("dmm"), system: true, text: `${me.anonAlias} revealed their identity as ${realName}${me.spot ? ` (${me.spot})` : ""}.`, createdAt: Date.now() };
+            dm.messages.push(_sysRev);
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addDmMessage(dm.id, _sysRev).catch(() => {}); }
             dm.updatedAt = Date.now();
           }
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateIdentity({ memberId: me.id, realName: me.realName, spot: me.spot, revealTarget: revealContext.targetUserId, revealToTarget: true }).catch(() => {}); }
           toast(`Revealed your identity as ${realName} in this private chat!`, "success");
         } else {
           me.identityRevealed = true;
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateIdentity({ memberId: me.id, realName: me.realName, spot: me.spot, globalReveal: true }).catch(() => {}); }
           toast(`Identity revealed! Members now see ${realName}.`, "success");
         }
         saveState();
@@ -4413,6 +4463,7 @@
           uniqueToAdd.forEach(id => me.friends.push(id));
           batchSelectedIds.clear();
           saveState();
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateFriends(me.id, me.friends).catch(err => toast(err.message, "error")); }
           updateHeaderProfile();
           renderPeople();
           toast(`Added ${uniqueToAdd.length} friend${uniqueToAdd.length > 1 ? "s" : ""}! (${me.friends.length}/${MAX_FRIENDS})`, "success");
@@ -4428,6 +4479,7 @@
         const disp = target ? getDisplayIdentity(target, me.id) : { name: "member" };
         me.friends = (me.friends || []).filter(id => id !== friendId);
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateFriends(me.id, me.friends).catch(err => toast(err.message, "error")); }
         updateHeaderProfile();
         renderPeople();
         toast(`Unfriended ${disp.name} (${me.friends.length}/${MAX_FRIENDS} friends).`, "info");
@@ -4519,6 +4571,7 @@
         batchSelectedIds.clear();
         closeSwapModal();
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateFriends(me.id, me.friends).catch(err => toast(err.message, "error")); }
         updateHeaderProfile();
         renderPeople();
         toast(`Swapped: unfriended ${removedCount} and added ${addedCount} (${me.friends.length}/${MAX_FRIENDS}).`, "success");
@@ -4753,6 +4806,16 @@
         activeRoomId = newRoom.id;
         saveState();
         renderPublicRooms();
+        if (window.AkokoCloud?.isReady()) {
+          window.AkokoCloud.createRoom({ memberId: getActiveUser().id, name, topic, icon }).then(created => {
+            newRoom.id = created.id;
+            newRoom.name = created.name;
+            activeRoomId = created.id;
+            window.AkokoCloud.addChatMessage(created.id, newRoom.messages[0]).catch(() => {});
+            saveState(true);
+            renderPublicRooms();
+          }).catch(err => toast(err.message, "error"));
+        }
         toast(`Created chat room #${slug}!`, "success");
         return true;
       }
@@ -4769,6 +4832,7 @@
         state.chatRooms = state.chatRooms.filter(r => r.id !== roomId);
         activeRoomId = state.chatRooms[0]?.id || null;
         saveState();
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.deleteRoom({ memberId: getActiveUser().id, roomId }).catch(err => toast(err.message, "error")); }
         renderPublicRooms();
         toast("Chat room removed.", "info");
       }
@@ -4868,6 +4932,7 @@
               msg.reactions[em] = (msg.reactions[em] || 0) + 1;
             }
             saveState();
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateChatMessageReactions(msg.id, msg.reactions).catch(() => {}); }
             renderPublicRooms();
           });
         });
@@ -4952,15 +5017,9 @@
         const attached = pendingChatImg;
         const alsoGallery = document.getElementById("chat-also-gallery").checked;
 
-        room.messages.push({
-          id: uid("m"),
-          senderId: me.id,
-          text,
-          img: attached,
-          createdAt: Date.now(),
-          reactions: { "❤️": 0, "🔥": 0, "👍": 0, "😂": 0 },
-          myReactions: []
-        });
+        const _pubMsg = { id: uid("m"), senderId: me.id, text, img: attached, createdAt: Date.now(), reactions: { "❤️": 0, "🔥": 0, "👍": 0, "😂": 0 }, myReactions: [] };
+        room.messages.push(_pubMsg);
+        if (window.AkokoCloud?.isReady()) { window.AkokoCloud.addChatMessage(room.id, _pubMsg).then(url => { if (url) _pubMsg.img = url; }).catch(err => toast("Sync error: " + err.message, "error")); }
 
         if (attached && alsoGallery) {
           const newPhoto = {
@@ -5026,6 +5085,7 @@
           };
           state.directMessages.unshift(dm);
           saveState();
+          if (window.AkokoCloud?.isReady()) { window.AkokoCloud.ensureDmThread(dm).catch(err => toast("DM sync error: " + err.message, "error")); }
         }
         activeDmId = dm.id;
         document.getElementById("dm-picker-wrap").classList.add("hidden");
@@ -5145,7 +5205,7 @@
             const last = dm.messages[dm.messages.length - 1];
             const preview = !last ? "Say hello privately"
               : last.system ? last.text
-              : last.videoId ? `🎥 Short video (${formatDuration(last.videoDuration)})`
+              : (last.videoId || last.videoUrl) ? `🎥 Short video (${formatDuration(last.videoDuration)})`
               : last.img ? "📷 Private picture"
               : last.text;
             return `
@@ -5210,7 +5270,7 @@
           const sDisp = getDisplayIdentity(sender, me.id);
           const mine = sender && sender.id === me.id;
           const time = new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          const videoUrl = msg.videoId ? dmVideoBlobUrls.get(msg.videoId) : null;
+          const videoUrl = msg.videoUrl || (msg.videoId ? dmVideoBlobUrls.get(msg.videoId) : null);
           const rxHtml = CHAT_EMOJIS.map(em => {
             const cnt = msg.reactions?.[em] || 0;
             const active = (msg.myReactions || []).includes(em);
@@ -5218,7 +5278,7 @@
           }).join("");
 
           let videoHtml = "";
-          if (msg.videoId) {
+          if (msg.videoId || msg.videoUrl) {
             if (videoUrl) {
               videoHtml = `<div class="space-y-1">
                 <video src="${videoUrl}" controls playsinline class="rounded-xl max-h-64 w-full bg-black border border-[var(--border)]"></video>
@@ -5263,6 +5323,7 @@
               msg.reactions[em] = (msg.reactions[em] || 0) + 1;
             }
             saveState();
+            if (window.AkokoCloud?.isReady()) { window.AkokoCloud.updateDmMessageReactions(msg.id, msg.reactions).catch(() => {}); }
             renderDirectMessages();
           });
         });
@@ -5333,7 +5394,7 @@
           clearPendingDmAttachment();
           const videoId = uid("vid");
           dmVideoBlobUrls.set(videoId, objectUrl);
-          pendingDmAttachment = { kind: "video", videoId, duration, src: objectUrl, name: file.name || "clip.mp4" };
+          pendingDmAttachment = { kind: "video", videoId, duration, src: objectUrl, name: file.name || "clip.mp4", file };
           const prevVid = document.getElementById("dm-attach-video");
           prevVid.src = objectUrl;
           prevVid.classList.remove("hidden");
@@ -5356,12 +5417,14 @@
         if (!text && !pendingDmAttachment) return;
         const me = getActiveUser();
 
+        const _vidFile = pendingDmAttachment?.kind === "video" ? pendingDmAttachment.file : null;
         const msg = {
           id: uid("dmm"),
           senderId: me.id,
           text,
           img: pendingDmAttachment?.kind === "image" ? pendingDmAttachment.src : "",
           videoId: pendingDmAttachment?.kind === "video" ? pendingDmAttachment.videoId : null,
+          videoUrl: "",
           videoDuration: pendingDmAttachment?.kind === "video" ? pendingDmAttachment.duration : null,
           createdAt: Date.now(),
           reactions: { "❤️": 0, "🔥": 0, "👍": 0, "😂": 0 },
@@ -5374,6 +5437,14 @@
         clearPendingDmAttachment();
         saveState();
         renderDirectMessages();
+        if (window.AkokoCloud?.isReady()) {
+          if (_vidFile) toast("Uploading short video to cloud…", "info");
+          window.AkokoCloud.ensureDmThread(dm).then(() => window.AkokoCloud.addDmMessage(dm.id, msg, _vidFile)).then(res => {
+            if (res?.imgUrl) msg.img = res.imgUrl;
+            if (res?.videoUrl) { msg.videoUrl = res.videoUrl; toast("Private video sent!", "success"); }
+            saveState(true);
+          }).catch(err => toast("DM upload error: " + err.message, "error"));
+        }
       });
 
       function refreshAllViews() {
@@ -5435,6 +5506,79 @@
           });
         });
       })();
+
+
+      // ==========================================
+      // SUPABASE CLOUD INITIALIZATION & LIVE SYNC
+      // ==========================================
+      function renderCloudStatusPills(st, detail) {
+        const pills = [
+          document.getElementById("cloud-status-pill"),
+          document.getElementById("front-cloud-status")
+        ].filter(Boolean);
+        let color = "var(--warning)", text = "Connecting…";
+        if (st === "live") { color = "var(--success)"; text = "Live Sync"; }
+        else if (st === "needs_fix") { color = "var(--error)"; text = "Run SQL Fix"; }
+        else if (st === "offline") { color = "var(--muted-foreground)"; text = "Offline Mode"; }
+        pills.forEach(p => {
+          p.title = detail || text;
+          p.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>${text}`;
+        });
+      }
+
+      function applyCloudSnapshot(snap) {
+        if (!snap) return;
+        const prevPhotoMyRx = new Map(state.photos.map(p => [p.id, p.myReactions || []]));
+        const prevEventJoined = new Map(state.events.map(e => [e.id, Boolean(e.joined)]));
+        const prevPollVote = new Map(state.polls.map(p => [p.id, p.votedOptionId || null]));
+        const prevSamplePhotos = state.photos.filter(p => p.isSample);
+
+        if (Array.isArray(snap.members) && snap.members.length) {
+          state.members = snap.members;
+        }
+        if (Array.isArray(snap.chatRooms) && snap.chatRooms.length) {
+          state.chatRooms = snap.chatRooms;
+          if (!state.chatRooms.some(r => r.id === activeRoomId)) {
+            activeRoomId = state.chatRooms[0].id;
+          }
+        }
+        if (Array.isArray(snap.directMessages)) {
+          state.directMessages = snap.directMessages;
+        }
+        if (Array.isArray(snap.photos) && snap.photos.length) {
+          state.photos = snap.photos.map(p => ({ ...p, myReactions: prevPhotoMyRx.get(p.id) || [] }));
+          if (!flyerPhotoId || !state.photos.some(p => p.id === flyerPhotoId)) flyerPhotoId = state.photos[0]?.id || null;
+        } else if (!state.photos.length && prevSamplePhotos.length) {
+          state.photos = prevSamplePhotos;
+        }
+        if (Array.isArray(snap.events) && snap.events.length) {
+          state.events = snap.events.map(e => ({ ...e, joined: prevEventJoined.get(e.id) || false }));
+        }
+        if (Array.isArray(snap.polls) && snap.polls.length) {
+          state.polls = snap.polls.map(p => ({ ...p, votedOptionId: prevPollVote.get(p.id) || null }));
+        }
+
+        const sessId = getSessionUserId();
+        if (sessId && state.members.some(m => m.id === sessId)) {
+          state.activeUserId = sessId;
+        }
+        preloadAllImages();
+        syncAuthGate();
+        if (state.activeUserId) refreshAllViews();
+        else renderFrontPageReel();
+      }
+
+      if (window.AkokoCloud) {
+        window.AkokoCloud.onStatusChange(renderCloudStatusPills);
+        window.AkokoCloud.init(applyCloudSnapshot)
+          .then(snap => {
+            applyCloudSnapshot(snap);
+            saveState(true);
+          })
+          .catch(err => {
+            console.warn("Supabase initial sync skipped:", err?.message || err);
+          });
+      }
 
       // Boot sequence
       preloadAllImages();
