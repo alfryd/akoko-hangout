@@ -196,7 +196,8 @@ create or replace function public.akoko_signup(
   p_username text,
   p_password text,
   p_anon_alias text,
-  p_color text default '#d96a2c'
+  p_color text default '#d96a2c',
+  p_spot text default ''
 ) returns public.members
 language plpgsql
 security definer
@@ -217,8 +218,8 @@ begin
     raise exception 'That private username is already taken.';
   end if;
 
-  insert into public.members (id, anon_alias, color, is_owner, identity_revealed, revealed_to, friends)
-  values (v_id, coalesce(nullif(trim(p_anon_alias), ''), 'Anon #' || (100 + floor(random() * 899))::int), coalesce(p_color, '#d96a2c'), false, false, '{}', '{}')
+  insert into public.members (id, anon_alias, spot, color, is_owner, identity_revealed, revealed_to, friends)
+  values (v_id, coalesce(nullif(trim(p_anon_alias), ''), 'Anon #' || (100 + floor(random() * 899))::int), coalesce(trim(p_spot), ''), coalesce(p_color, '#d96a2c'), false, false, '{}', '{}')
   returning * into v_row;
 
   insert into public.member_auth (member_id, username, password_hash, is_owner)
@@ -456,7 +457,7 @@ grant select, insert, update on public.events to anon, authenticated;
 grant select, insert, update on public.polls to anon, authenticated;
 
 -- Allow the public anon client key to invoke Akoko Hangout RPCs
-grant execute on function public.akoko_signup(text, text, text, text) to anon, authenticated;
+grant execute on function public.akoko_signup(text, text, text, text, text) to anon, authenticated;
 grant execute on function public.akoko_login(text, text) to anon, authenticated;
 grant execute on function public.akoko_update_friends(text, text[]) to anon, authenticated;
 grant execute on function public.akoko_update_identity(text, text, text, boolean, text, boolean) to anon, authenticated;

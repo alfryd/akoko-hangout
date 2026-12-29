@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akoko Hangout — Share Pictures, Visualize &amp; Promote</title>
   <meta name="description" content="Akoko Hangout is an interactive community hub with picture sharing, live visualizers, marketing flyer tools, polls, bill splitting, and event countdowns." />
+    <meta name="theme-color" content="#c95826" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Akoko Hangout" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <script src="./tailwindcss.min.js"></script>
   <script src="./supabase.min.js"></script>
   <script src="./supabase-sync.js"></script>
@@ -169,6 +177,7 @@
         <div id="front-top-actions" class="flex items-center gap-2 shrink-0">
           <span id="front-cloud-status" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Connecting…</span>
           <button id="front-theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
+          <button id="front-install-app-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition whitespace-nowrap"><span>⬇</span><span class="hide-xs">Install App</span></button>
           <button id="front-goto-login-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">Log In</button>
           <button id="front-goto-signup-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Join Now</button>
         </div>
@@ -247,6 +256,10 @@
             <span class="font-semibold text-[var(--muted-foreground)]">Password * (remember for login)</span>
             <input id="front-join-password" type="password" required minlength="4" maxlength="64" autocomplete="new-password" placeholder="At least 4 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
           </label>
+          <label class="block space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">Location in Akoko *</span>
+            <input id="front-join-location" list="akoko-villages-list" required minlength="2" maxlength="40" placeholder="Enter your Akoko village or town" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
           <div class="flex items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1.5" id="front-join-colors">
               <span class="text-[var(--muted-foreground)] mr-1">Mask:</span>
@@ -273,6 +286,18 @@
           </label>
           <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-sm">Log In to Hangout</button>
         </form>
+
+        <!-- Install App CTA -->
+        <button id="front-install-banner-btn" type="button" class="w-full rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/18 px-3.5 py-2.5 flex items-center justify-between gap-3 text-left text-xs transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="./icons/icon-192.png" alt="Akoko Hangout icon" class="w-8 h-8 rounded-lg shrink-0" />
+            <div class="min-w-0">
+              <div class="font-bold text-[var(--foreground)] truncate">Download Akoko Hangout App</div>
+              <div class="text-[var(--muted-foreground)] truncate">Install on iPhone or Android home screen</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">Install</span>
+        </button>
 
         <!-- Owner & Demo Login Info -->
         <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-xs text-[var(--muted-foreground)]">
@@ -327,6 +352,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <span id="cloud-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Syncing…</span>
           <button id="theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-center justify-center text-sm shrink-0 transition">☀️</button>
+          <button id="header-install-app-btn" type="button" title="Download Akoko Hangout to your phone" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition whitespace-nowrap"><span>⬇</span><span>App</span></button>
           <button id="header-account-btn" type="button" title="Login, Sign Up, or Manage Identity" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition whitespace-nowrap max-w-[165px] sm:max-w-[215px]">
             <span id="header-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:var(--primary)">?</span>
             <span class="truncate hidden sm:inline" id="header-account-name">Anon #100</span>
@@ -1344,6 +1370,10 @@
               <span class="font-semibold text-[var(--muted-foreground)]">Password * (save it for login)</span>
               <input id="join-password" type="password" required minlength="4" maxlength="64" autocomplete="new-password" placeholder="At least 4 characters" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
             </label>
+            <label class="block space-y-1">
+              <span class="font-semibold text-[var(--muted-foreground)]">Location in Akoko *</span>
+              <input id="join-location" list="akoko-villages-list" required minlength="2" maxlength="40" placeholder="Enter your Akoko village or town" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+            </label>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1.5" id="join-color-picker">
@@ -1456,6 +1486,82 @@
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-[var(--border)]">
           <button id="swap-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] font-semibold">Cancel</button>
           <button id="swap-confirm-btn" type="button" disabled class="px-4 py-2 rounded-xl font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] disabled:opacity-40 disabled:cursor-not-allowed transition">Unfriend &amp; Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <datalist id="akoko-villages-list">
+    <option value="Ikare-Akoko"></option>
+    <option value="Akungba-Akoko"></option>
+    <option value="Oka-Akoko"></option>
+    <option value="Isua-Akoko"></option>
+    <option value="Oba-Akoko"></option>
+    <option value="Supare-Akoko"></option>
+    <option value="Ugbe-Akoko"></option>
+    <option value="Iwaro-Oka"></option>
+    <option value="Ogbagi-Akoko"></option>
+    <option value="Irun-Akoko"></option>
+    <option value="Arigidi-Akoko"></option>
+    <option value="Erusu-Akoko"></option>
+    <option value="Oke-Agbe"></option>
+    <option value="Ajowa-Akoko"></option>
+    <option value="Ipe-Akoko"></option>
+    <option value="Epinmi-Akoko"></option>
+    <option value="Akunu-Akoko"></option>
+    <option value="Iboropa-Akoko"></option>
+    <option value="Ikaramu-Akoko"></option>
+    <option value="Gedegede"></option>
+    <option value="Afin-Akoko"></option>
+    <option value="Ese-Akoko"></option>
+    <option value="Auga-Akoko"></option>
+    <option value="Ikun-Akoko"></option>
+    <option value="Etioro-Akoko"></option>
+    <option value="Ase-Akoko"></option>
+  </datalist>
+
+  <!-- ========================================== -->
+  <!-- MODAL: INSTALL APP TO PHONE HOME SCREEN    -->
+  <!-- ========================================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <img src="./icons/icon-192.png" alt="Akoko Hangout" class="w-10 h-10 rounded-xl border border-[var(--border)]" />
+          <div>
+            <h2 id="install-modal-title" class="text-base font-bold">Install Akoko Hangout</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Open straight from your phone like a real app</p>
+          </div>
+        </div>
+        <button id="install-close-btn" type="button" aria-label="Close install dialog" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-center hover:border-[var(--primary)]">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 text-xs">
+        <button id="install-native-btn" type="button" class="hidden w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-sm">
+          ⬇ Download &amp; Install Now
+        </button>
+
+        <div id="install-already-note" class="hidden rounded-xl border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success)] px-3.5 py-2.5 font-semibold">
+          ✓ Akoko Hangout is already installed on this device!
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">iPhone / iPad (Safari)</div>
+          <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <li>Tap the <strong class="text-[var(--foreground)]">Share</strong> button (square with arrow pointing up).</li>
+            <li>Scroll down and tap <strong class="text-[var(--foreground)]">Add to Home Screen</strong>.</li>
+            <li>Tap <strong class="text-[var(--foreground)]">Add</strong> — the app icon appears on your home screen!</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">Android (Chrome)</div>
+          <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <li>Tap the <strong class="text-[var(--foreground)]">⋮ menu</strong> (top-right corner).</li>
+            <li>Tap <strong class="text-[var(--foreground)]">Install app</strong> or <strong class="text-[var(--foreground)]">Add to Home screen</strong>.</li>
+            <li>Confirm <strong class="text-[var(--foreground)]">Install</strong> — opens full-screen without a browser bar.</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -3085,6 +3191,7 @@
           if (!lightboxModal.classList.contains("hidden")) closeLightbox();
           if (!accountModal.classList.contains("hidden")) closeAccountModal();
           if (!revealModal.classList.contains("hidden")) closeRevealModal();
+          if (!installModal.classList.contains("hidden")) closeInstallModal();
           if (!swapModal.classList.contains("hidden")) closeSwapModal();
         }
         if (!lightboxModal.classList.contains("hidden")) {
@@ -4122,7 +4229,7 @@
       });
 
       // Shared signup/login handlers used by BOTH front page and account modal
-      async function performSignup({ usernameRaw, password, color, onError, onSuccess }) {
+      async function performSignup({ usernameRaw, password, spot, color, onError, onSuccess }) {
         const username = normalizeUsername(usernameRaw);
         if (!/^[a-z0-9_.-]{3,24}$/.test(username)) {
           onError("Username must be 3–24 characters using letters, numbers, _, ., or -.");
@@ -4132,10 +4239,15 @@
           onError("Password must be at least 4 characters.");
           return;
         }
+        const cleanSpot = String(spot || "").trim();
+        if (cleanSpot.length < 2) {
+          onError("Please enter your Location in Akoko (village or town name) before signing up.");
+          return;
+        }
         const alias = generateAnonAlias();
         if (window.AkokoCloud && window.AkokoCloud.isReady()) {
           try {
-            const created = await window.AkokoCloud.signup({ username, password, anonAlias: alias, color: color || "#d96a2c" });
+            const created = await window.AkokoCloud.signup({ username, password, anonAlias: alias, color: color || "#d96a2c", spot: cleanSpot });
             if (!state.members.some(m => m.id === created.id)) state.members.push(created);
             state.activeUserId = created.id;
             setSessionUserId(created.id);
@@ -4163,7 +4275,7 @@
           passwordHash: hashPassword(password, id),
           anonAlias: alias,
           realName: "",
-          spot: "",
+          spot: cleanSpot,
           bio: "Anonymous Akoko Hangout member",
           color: color || "#d96a2c",
           isOwner: false,
@@ -4297,6 +4409,7 @@
         performSignup({
           usernameRaw: document.getElementById("front-join-username").value,
           password: document.getElementById("front-join-password").value,
+          spot: document.getElementById("front-join-location").value,
           color: frontSelectedColor,
           onError: showFrontAuthError,
           onSuccess: () => { e.target.reset(); switchTab("overview"); }
@@ -4330,6 +4443,7 @@
         performSignup({
           usernameRaw: document.getElementById("join-username").value,
           password: document.getElementById("join-password").value,
+          spot: document.getElementById("join-location").value,
           color: joinSelectedColor,
           onError: showAuthError,
           onSuccess: () => { e.target.reset(); closeAccountModal(); }
@@ -5587,6 +5701,77 @@
           .catch(err => {
             console.warn("Supabase initial sync skipped:", err?.message || err);
           });
+      }
+
+
+      // ==========================================
+      // PWA INSTALL APP & SERVICE WORKER
+      // ==========================================
+      const installModal = document.getElementById("install-modal");
+      const installNativeBtn = document.getElementById("install-native-btn");
+      const installAlreadyNote = document.getElementById("install-already-note");
+      let deferredInstallPrompt = null;
+
+      function isRunningStandalone() {
+        return Boolean(
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function syncInstallButtons() {
+        const installed = isRunningStandalone();
+        ["front-install-app-btn", "front-install-banner-btn", "header-install-app-btn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", installed);
+        });
+        if (installAlreadyNote) installAlreadyNote.classList.toggle("hidden", !installed);
+      }
+
+      function openInstallModal() {
+        syncInstallButtons();
+        if (installNativeBtn) installNativeBtn.classList.toggle("hidden", !deferredInstallPrompt || isRunningStandalone());
+        installModal.classList.remove("hidden");
+      }
+
+      function closeInstallModal() {
+        installModal.classList.add("hidden");
+      }
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        syncInstallButtons();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        closeInstallModal();
+        syncInstallButtons();
+        toast("Akoko Hangout installed to your phone!", "success");
+      });
+
+      ["front-install-app-btn", "front-install-banner-btn", "header-install-app-btn"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener("click", openInstallModal);
+      });
+      document.getElementById("install-close-btn").addEventListener("click", closeInstallModal);
+      if (installNativeBtn) {
+        installNativeBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          try { await deferredInstallPrompt.userChoice; } catch {}
+          deferredInstallPrompt = null;
+          closeInstallModal();
+          syncInstallButtons();
+        });
+      }
+
+      syncInstallButtons();
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
       }
 
       // Boot sequence

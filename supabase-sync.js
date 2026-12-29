@@ -297,13 +297,38 @@
     uploadImageSource,
     uploadVideoFile,
 
-    async signup({ username, password, anonAlias, color }) {
-      const { data, error } = await client.rpc("akoko_signup", {
+    async signup({ username, password, anonAlias, color, spot = "" }) {
+      const cleanSpot = String(spot || "").trim();
+      let { data, error } = await client.rpc("akoko_signup", {
         p_username: username,
         p_password: password,
         p_anon_alias: anonAlias,
-        p_color: color
+        p_color: color,
+        p_spot: cleanSpot
       });
+      if (error && /could not find the function|p_spot/i.test(error.message || "")) {
+        const retry = await client.rpc("akoko_signup", {
+          p_username: username,
+          p_password: password,
+          p_anon_alias: anonAlias,
+          p_color: color
+        });
+        data = retry.data;
+        error = retry.error;
+        if (!error && data && cleanSpot) {
+          try {
+            const upd = await client.rpc("akoko_update_identity", {
+              p_member_id: data.id,
+              p_real_name: "",
+              p_spot: cleanSpot,
+              p_global_reveal: null,
+              p_reveal_target: null,
+              p_reveal_to_target: null
+            });
+            if (!upd.error && upd.data) data = upd.data;
+          } catch {}
+        }
+      }
       if (error) throw new Error(error.message);
       return mapMemberRow(data);
     },
